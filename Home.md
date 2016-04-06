@@ -27,7 +27,7 @@ NOTE: This command may require admin/root or otherwise elevated privileges to bi
 **-m 10** - No more than 10 connections will be established at a time. The number can be changed accordingly to your preferences. This is useful to protect against the possibility of a significant number of malicious users from consuming more bandwidth than what your server can afford.
 
 ### Blocking IP addresses from connecting to the Funny-FTP service
-`ncat -vklp 21 --deny 192.168.0.2,192.168.0.3`
+`ncat -vklp 21 --deny 192.168.0.2,192.168.0.3 --lua-exec funny-ftp.lua`
 **--deny** - IP addresses separated with a comma (if more than one IP is given) that follow the '--deny' flag will prevent those IP addresses from connecting to Funny-FTP. This is useful if an IP address has been banned from other services that are already known, and you prefer the IP addresses to also be banned from the Funny-FTP service. You can also specify a file containing a list of IP addresses with the '--denyfile' flag.
 
 ### More?
